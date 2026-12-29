@@ -1,3 +1,17 @@
 export function parseCommand(userInput) {
-  // TODO: Implement the logic to parse the user input and return an object with the command, subcommand, and arguments
+  if (typeof userInput !== 'string' || !userInput.trim()) {
+    return null;
+  }
+
+  const input = userInput.trim().split(/\s+/);
+
+  const command = input[0];
+  const subcommand = input[1];
+  const args = input.slice(2);
+
+  return {
+    command,
+    subcommand,
+    args,
+  };
 }
