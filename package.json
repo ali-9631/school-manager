@@ -1,0 +1,29 @@
+{
+  "name": "project-school-management-cli-template",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/HackYourFuture/project-school-management-cli-template#readme",
+  "bugs": {
+    "url": "https://github.com/HackYourFuture/project-school-management-cli-template/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HackYourFuture/project-school-management-cli-template.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "vitest",
+    "start": "node src/index.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "prompt-sync": "^4.2.0"
+  }
+}
