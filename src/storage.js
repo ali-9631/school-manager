@@ -16,7 +16,8 @@ function validateTraineeData(traineeData) {
       trainee.firstName.trim() &&
       typeof trainee.lastName === 'string' &&
       trainee.lastName.trim() &&
-      Number.isSafeInteger(trainee.id)
+      Number.isSafeInteger(trainee.id) &&
+      trainee.id > 0
     );
   });
 }
@@ -52,8 +53,9 @@ function validateCourseData(courseData) {
       Number.isSafeInteger(course.id) &&
       course.id > 0 &&
       Array.isArray(course.participants) &&
-      course.participants.every((participantId) =>
-        Number.isSafeInteger(participantId)
+      course.participants.every(
+        (participantId) =>
+          Number.isSafeInteger(participantId) && participantId > 0
       )
     );
   });

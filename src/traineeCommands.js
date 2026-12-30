@@ -12,8 +12,7 @@ function addTrainee(firstName, lastName) {
     typeof lastName !== 'string' ||
     !lastName.trim()
   ) {
-    console.error('ERROR: Must provide valid first and last name');
-    return;
+    throw new Error('Must provide valid first and last name');
   }
 
   const trainees = loadTraineeData();
@@ -27,14 +26,13 @@ function addTrainee(firstName, lastName) {
   );
 
   if (match) {
-    console.error(`ERROR: Trainee already exists`);
-    return;
+    throw new Error('Trainee already exists');
   }
 
   let id;
 
   do {
-    id = Math.floor(Math.random() * 100000);
+    id = Math.floor(Math.random() * 99999) + 1;
   } while (trainees.some((trainee) => trainee.id === id));
 
   const newTrainee = {
@@ -60,8 +58,7 @@ function updateTrainee(id, firstName, lastName) {
     typeof lastName !== 'string' ||
     !lastName.trim()
   ) {
-    console.error('ERROR: Must provide valid ID, first and last name');
-    return;
+    throw new Error('Must provide valid ID, first and last name');
   }
 
   const trainees = loadTraineeData();
@@ -69,8 +66,7 @@ function updateTrainee(id, firstName, lastName) {
   const match = trainees.find((trainee) => trainee.id === id);
 
   if (!match) {
-    console.error(`ERROR: Trainee with ID ${id} does not exist`);
-    return;
+    throw new Error(`Trainee with ID ${id} does not exist`);
   }
 
   const duplicate = trainees.some(
@@ -82,8 +78,7 @@ function updateTrainee(id, firstName, lastName) {
   );
 
   if (duplicate) {
-    console.error('ERROR: Another trainee already has this name');
-    return;
+    throw new Error('Another trainee already has this name');
   }
 
   const updatedTrainees = trainees.map((trainee) => {
@@ -104,8 +99,7 @@ function updateTrainee(id, firstName, lastName) {
 
 export function deleteTrainee(id) {
   if (typeof id !== 'number') {
-    console.error('ERROR: Must provide a valid ID');
-    return;
+    throw new Error('Must provide a valid ID');
   }
 
   const trainees = loadTraineeData();
@@ -113,8 +107,7 @@ export function deleteTrainee(id) {
   const match = trainees.find((trainee) => trainee.id === id);
 
   if (!match) {
-    console.error(`ERROR: Trainee with ID ${id} does not exist`);
-    return;
+    throw new Error(`Trainee with ID ${id} does not exist`);
   }
 
   const updatedTrainees = trainees.filter((trainee) => trainee.id !== id);
@@ -138,8 +131,7 @@ export function deleteTrainee(id) {
 
 function fetchTrainee(id) {
   if (typeof id !== 'number') {
-    console.error('ERROR: Must provide a valid ID');
-    return;
+    throw new Error('Must provide a valid ID');
   }
 
   const trainees = loadTraineeData();
@@ -148,8 +140,7 @@ function fetchTrainee(id) {
   const match = trainees.find((trainee) => trainee.id === id);
 
   if (!match) {
-    console.error(`ERROR: Trainee with ID ${id} does not exist`);
-    return;
+    throw new Error(`Trainee with ID ${id} does not exist`);
   }
 
   console.log(`${match.id} ${match.firstName} ${match.lastName}`);
@@ -196,8 +187,7 @@ function fetchAllTrainees() {
 
 function searchTrainees(query) {
   if (typeof query !== 'string' || !query.trim()) {
-    console.error('ERROR: Must provide a query');
-    return;
+    throw new Error('Must provide a query');
   }
 
   const trainees = loadTraineeData();
@@ -226,30 +216,48 @@ function searchTrainees(query) {
 export function handleTraineeCommand(subcommand, ...args) {
   switch (subcommand) {
     case 'ADD':
+      if (args.length !== 2) {
+        throw new Error('Expected: TRAINEE ADD <firstName> <lastName>');
+      }
       addTrainee(args[0], args[1]);
       break;
 
     case 'UPDATE':
+      if (args.length !== 3) {
+        throw new Error('Expected: TRAINEE UPDATE <id> <firstName> <lastName>');
+      }
       updateTrainee(args[0], args[1], args[2]);
       break;
 
     case 'DELETE':
+      if (args.length !== 1) {
+        throw new Error('Expected: TRAINEE DELETE <id>');
+      }
       deleteTrainee(args[0]);
       break;
 
     case 'GET':
+      if (args.length !== 1) {
+        throw new Error('Expected: TRAINEE GET <id>');
+      }
       fetchTrainee(args[0]);
       break;
 
     case 'GETALL':
+      if (args.length !== 0) {
+        throw new Error('TRAINEE GETALL takes no arguments');
+      }
       fetchAllTrainees();
       break;
 
     case 'SEARCH':
+      if (args.length !== 1) {
+        throw new Error('Expected: TRAINEE SEARCH <query>');
+      }
       searchTrainees(args[0]);
       break;
 
     default:
-      console.error(`ERROR: Unknown trainee command: ${subcommand}`);
+      throw new Error(`Unknown trainee command: ${subcommand}`);
   }
 }
