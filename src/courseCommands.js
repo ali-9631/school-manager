@@ -12,13 +12,11 @@ function addCourse(name, startDate) {
     typeof startDate !== 'string' ||
     !startDate.trim()
   ) {
-    console.error('ERROR: Must provide course name and start date');
-    return;
+    throw new Error('Must provide course name and start date');
   }
 
   if (!validateDate(startDate.trim())) {
-    console.error('ERROR: Invalid start date. Must be in yyyy-MM-dd format');
-    return;
+    throw new Error('Invalid start date. Must be in yyyy-MM-dd format');
   }
 
   const courses = loadCourseData();
@@ -30,14 +28,13 @@ function addCourse(name, startDate) {
   );
 
   if (match) {
-    console.error(`ERROR: COURSE already exists`);
-    return;
+    throw new Error('COURSE already exists');
   }
 
   let id;
 
   do {
-    id = Math.floor(Math.random() * 100000);
+    id = Math.floor(Math.random() * 99999) + 1;
   } while (courses.some((course) => course.id === id));
 
   const newCourse = {
@@ -64,13 +61,11 @@ function updateCourse(id, name, startDate) {
     typeof startDate !== 'string' ||
     !startDate.trim()
   ) {
-    console.error('ERROR: Must provide ID, name and start date.');
-    return;
+    throw new Error('Must provide ID, name and start date.');
   }
 
   if (!validateDate(startDate.trim())) {
-    console.error('ERROR: Invalid start date. Must be in yyyy-MM-dd format');
-    return;
+    throw new Error('Invalid start date. Must be in yyyy-MM-dd format');
   }
 
   const courses = loadCourseData();
@@ -78,8 +73,7 @@ function updateCourse(id, name, startDate) {
   const match = courses.find((course) => course.id === id);
 
   if (!match) {
-    console.error(`ERROR: Course with ID ${id} does not exist`);
-    return;
+    throw new Error(`Course with ID ${id} does not exist`);
   }
 
   const duplicate = courses.some(
@@ -90,8 +84,7 @@ function updateCourse(id, name, startDate) {
   );
 
   if (duplicate) {
-    console.error('ERROR: Course already exists');
-    return;
+    throw new Error('Course already exists');
   }
 
   const updatedCourses = courses.map((course) => {
@@ -113,8 +106,7 @@ function updateCourse(id, name, startDate) {
 
 function deleteCourse(id) {
   if (typeof id !== 'number') {
-    console.error(`ERROR: Must provide a valid ID`);
-    return;
+    throw new Error('Must provide a valid ID');
   }
 
   const courses = loadCourseData();
@@ -122,8 +114,7 @@ function deleteCourse(id) {
   const match = courses.find((course) => course.id === id);
 
   if (!match) {
-    console.error(`ERROR: Course with ID ${id} does not exist`);
-    return;
+    throw new Error(`Course with ID ${id} does not exist`);
   }
 
   const updatedCourses = courses.filter((course) => course.id !== id);
@@ -135,8 +126,7 @@ function deleteCourse(id) {
 
 function joinCourse(courseID, traineeID) {
   if (typeof courseID !== 'number' || typeof traineeID !== 'number') {
-    console.error('ERROR: Must provide course ID and trainee ID');
-    return;
+    throw new Error('Must provide course ID and trainee ID');
   }
 
   const courses = loadCourseData();
@@ -145,25 +135,21 @@ function joinCourse(courseID, traineeID) {
   const courseMatch = courses.find((course) => course.id === courseID);
 
   if (!courseMatch) {
-    console.error(`ERROR: Course with ID ${courseID} does not exist`);
-    return;
+    throw new Error(`Course with ID ${courseID} does not exist`);
   }
 
   const traineeMatch = trainees.find((trainee) => trainee.id === traineeID);
 
   if (!traineeMatch) {
-    console.error(`ERROR: Trainee with ID ${traineeID} does not exist`);
-    return;
+    throw new Error(`Trainee with ID ${traineeID} does not exist`);
   }
 
   if (courseMatch.participants.includes(traineeID)) {
-    console.error('ERROR: The Trainee has already joined this course');
-    return;
+    throw new Error('The Trainee has already joined this course');
   }
 
   if (courseMatch.participants.length >= 20) {
-    console.error('ERROR: The course is full');
-    return;
+    throw new Error('The course is full');
   }
 
   const enrolledCourses = courses.filter((course) =>
@@ -171,10 +157,7 @@ function joinCourse(courseID, traineeID) {
   );
 
   if (enrolledCourses.length >= 5) {
-    console.error(
-      'ERROR: A trainee is not allowed to join more than 5 courses'
-    );
-    return;
+    throw new Error('A trainee is not allowed to join more than 5 courses');
   }
 
   courseMatch.participants.push(traineeID);
@@ -188,8 +171,7 @@ function joinCourse(courseID, traineeID) {
 
 function leaveCourse(courseID, traineeID) {
   if (typeof courseID !== 'number' || typeof traineeID !== 'number') {
-    console.error('ERROR: Must provide course ID and trainee ID');
-    return;
+    throw new Error('Must provide course ID and trainee ID');
   }
 
   const courses = loadCourseData();
@@ -198,20 +180,17 @@ function leaveCourse(courseID, traineeID) {
   const courseMatch = courses.find((course) => course.id === courseID);
 
   if (!courseMatch) {
-    console.error(`ERROR: Course with ID ${courseID} does not exist`);
-    return;
+    throw new Error(`Course with ID ${courseID} does not exist`);
   }
 
   const traineeMatch = trainees.find((trainee) => trainee.id === traineeID);
 
   if (!traineeMatch) {
-    console.error(`ERROR: Trainee with ID ${traineeID} does not exist`);
-    return;
+    throw new Error(`Trainee with ID ${traineeID} does not exist`);
   }
 
   if (!courseMatch.participants.includes(traineeID)) {
-    console.error('ERROR: The Trainee did not join the course');
-    return;
+    throw new Error('The Trainee did not join the course');
   }
 
   courseMatch.participants = courseMatch.participants.filter(
@@ -227,8 +206,7 @@ function leaveCourse(courseID, traineeID) {
 
 function getCourse(id) {
   if (typeof id !== 'number') {
-    console.error('ERROR: Must provide a valid ID');
-    return;
+    throw new Error('Must provide a valid ID');
   }
 
   const courses = loadCourseData();
@@ -237,8 +215,7 @@ function getCourse(id) {
   const courseMatch = courses.find((course) => course.id === id);
 
   if (!courseMatch) {
-    console.error(`ERROR: Course with ID ${id} does not exist`);
-    return;
+    throw new Error(`Course with ID ${id} does not exist`);
   }
 
   console.log(
@@ -291,34 +268,55 @@ function getAllCourses() {
 export function handleCourseCommand(subcommand, ...args) {
   switch (subcommand) {
     case 'ADD':
+      if (args.length !== 2) {
+        throw new Error('Expected: COURSE ADD <name> <startDate>');
+      }
       addCourse(args[0], args[1]);
       break;
 
     case 'UPDATE':
+      if (args.length !== 3) {
+        throw new Error('Expected: COURSE UPDATE <id> <name> <startDate>');
+      }
       updateCourse(args[0], args[1], args[2]);
       break;
 
     case 'DELETE':
+      if (args.length !== 1) {
+        throw new Error('Expected: COURSE DELETE <id>');
+      }
       deleteCourse(args[0]);
       break;
 
     case 'JOIN':
+      if (args.length !== 2) {
+        throw new Error('Expected: COURSE JOIN <courseID> <traineeID>');
+      }
       joinCourse(args[0], args[1]);
       break;
 
     case 'LEAVE':
+      if (args.length !== 2) {
+        throw new Error('Expected: COURSE LEAVE <courseID> <traineeID>');
+      }
       leaveCourse(args[0], args[1]);
       break;
 
     case 'GET':
+      if (args.length !== 1) {
+        throw new Error('Expected: COURSE GET <id>');
+      }
       getCourse(args[0]);
       break;
 
     case 'GETALL':
+      if (args.length !== 0) {
+        throw new Error('COURSE GETALL takes no arguments');
+      }
       getAllCourses();
       break;
 
     default:
-      console.error(`ERROR: Unknown course command: ${subcommand}`);
+      throw new Error(`Unknown course command: ${subcommand}`);
   }
 }

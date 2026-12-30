@@ -21,27 +21,28 @@ while (running) {
 
   const parsedCommand = parseCommand(input);
 
-  if (!parsedCommand) {
-    console.error('ERROR: Invalid command');
+  if (
+    !parsedCommand ||
+    typeof parsedCommand.command !== 'string' ||
+    typeof parsedCommand.subcommand !== 'string' ||
+    !Array.isArray(parsedCommand.args)
+  ) {
+    console.error(
+      'ERROR: Invalid command. Expected: COURSE/TRAINEE <action> [details]'
+    );
     continue;
   }
 
   const { command, subcommand, args } = parsedCommand;
 
-  const parsedArgs = args.map((arg) => {
-    const number = Number(arg);
-
-    return Number.isNaN(number) ? arg : number;
-  });
-
   try {
     switch (command) {
       case 'COURSE':
-        handleCourseCommand(subcommand, ...parsedArgs);
+        handleCourseCommand(subcommand, ...args);
         break;
 
       case 'TRAINEE':
-        handleTraineeCommand(subcommand, ...parsedArgs);
+        handleTraineeCommand(subcommand, ...args);
         break;
 
       default:
