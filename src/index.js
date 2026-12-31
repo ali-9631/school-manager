@@ -9,10 +9,10 @@ const prompt = promptSync({ sigint: true });
 let running = true;
 
 console.log(chalk.cyan.bold('\n🎓 Welcome to School Manager!'));
-console.log(chalk.gray('Enter QUIT or q or CTRL+C to exit\n'));
+console.log(chalk.gray('Enter QUIT or q or CTRL+C to exit'));
 
 while (running) {
-  const input = prompt(chalk.cyan('> '));
+  const input = prompt(chalk.cyan('\n> '));
 
   if (input === 'QUIT' || input === 'q') {
     running = false;
