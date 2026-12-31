@@ -4,6 +4,8 @@ import {
   loadTraineeData,
   validateDate,
 } from './storage.js';
+import chalk from 'chalk';
+import promptSync from 'prompt-sync';
 
 function addCourse(name, startDate) {
   if (
@@ -49,7 +51,7 @@ function addCourse(name, startDate) {
   saveCourseData(courses);
 
   console.log(
-    `CREATED: ${newCourse.id} ${newCourse.name} ${newCourse.startDate}`
+    `\n${chalk.green('CREATED:')} ${newCourse.id} ${chalk.cyan(newCourse.name)} ${newCourse.startDate}`
   );
 }
 
@@ -101,7 +103,9 @@ function updateCourse(id, name, startDate) {
 
   saveCourseData(updatedCourses);
 
-  console.log(`UPDATED: ${id} ${name.trim()} ${startDate.trim()}`);
+  console.log(
+    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(name.trim())} ${startDate.trim()}`
+  );
 }
 
 function deleteCourse(id) {
@@ -117,11 +121,25 @@ function deleteCourse(id) {
     throw new Error(`Course with ID ${id} does not exist`);
   }
 
+  const prompt = promptSync();
+
+  const answer = prompt(
+    chalk.red(`Are you sure you want to delete ${match.name}? `)
+  );
+
+  if (
+    answer.trim().toLowerCase() !== 'y' &&
+    answer.trim().toLowerCase() !== 'yes'
+  ) {
+    console.log(chalk.grey('Deletion cancelled'));
+    return;
+  }
+
   const updatedCourses = courses.filter((course) => course.id !== id);
 
   saveCourseData(updatedCourses);
 
-  console.log(`DELETED: ${match.id} ${match.name.trim()}`);
+  console.log(`\n${chalk.bgRed('DELETED:')} ${match.id} ${match.name.trim()}`);
 }
 
 function joinCourse(courseID, traineeID) {
@@ -165,7 +183,7 @@ function joinCourse(courseID, traineeID) {
   saveCourseData(courses);
 
   console.log(
-    `${traineeMatch.firstName.trim()} ${traineeMatch.lastName.trim()} Joined ${courseMatch.name.trim()}`
+    `\n${chalk.cyan(traineeMatch.firstName.trim())} ${chalk.cyan(traineeMatch.lastName.trim())} ${chalk.green('Joined')} ${chalk.cyan(courseMatch.name.trim())}`
   );
 }
 
@@ -200,7 +218,7 @@ function leaveCourse(courseID, traineeID) {
   saveCourseData(courses);
 
   console.log(
-    `${traineeMatch.firstName.trim()} ${traineeMatch.lastName.trim()} Left ${courseMatch.name.trim()}`
+    `\n${chalk.cyan(traineeMatch.firstName.trim())} ${chalk.cyan(traineeMatch.lastName.trim())} ${chalk.yellow('Left')} ${chalk.cyan(courseMatch.name.trim())}`
   );
 }
 
@@ -219,7 +237,7 @@ function getCourse(id) {
   }
 
   console.log(
-    `${courseMatch.id} ${courseMatch.name.trim()} ${courseMatch.startDate.trim()}`
+    `\n${courseMatch.id} ${chalk.bold.cyan(courseMatch.name.trim())} ${courseMatch.startDate.trim()}`
   );
   console.log(`Participants (${courseMatch.participants.length}):`);
 
@@ -228,7 +246,7 @@ function getCourse(id) {
 
     if (trainee) {
       console.log(
-        `- ${trainee.id} ${trainee.firstName.trim()} ${trainee.lastName.trim()}`
+        `- ${trainee.id} ${chalk.cyan(trainee.firstName.trim())} ${chalk.cyan(trainee.lastName.trim())}`
       );
     }
   }
@@ -248,15 +266,15 @@ function getAllCourses() {
     a.startDate.localeCompare(b.startDate)
   );
 
-  console.log('Courses:');
+  console.log(chalk.bold('\n💻 Courses:'));
 
   sorted.forEach((course) => {
     const participantCount = course.participants.length;
 
-    const fullLabel = participantCount >= 20 ? 'FULL' : '';
+    const fullLabel = participantCount >= 20 ? chalk.red('FULL') : '';
 
     console.log(
-      `${course.id} ${course.name.trim()} ${course.startDate.trim()} ${participantCount} ${fullLabel}`
+      `${course.id} ${chalk.cyan(course.name.trim())} ${course.startDate.trim()} (${participantCount}) ${fullLabel}`
     );
   });
 
