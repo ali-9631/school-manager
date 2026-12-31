@@ -51,7 +51,7 @@ function addCourse(name, startDate) {
   saveCourseData(courses);
 
   console.log(
-    `\n${chalk.green('CREATED:')} ${newCourse.id} ${chalk.cyan(newCourse.name)} ${newCourse.startDate}`
+    `\n${chalk.green('CREATED:')} ${newCourse.id} ${chalk.cyan(newCourse.name)} ${newCourse.startDate}\n`
   );
 }
 
@@ -104,7 +104,7 @@ function updateCourse(id, name, startDate) {
   saveCourseData(updatedCourses);
 
   console.log(
-    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(name.trim())} ${startDate.trim()}`
+    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(name.trim())} ${startDate.trim()}\n`
   );
 }
 
@@ -131,7 +131,7 @@ function deleteCourse(id) {
     answer.trim().toLowerCase() !== 'y' &&
     answer.trim().toLowerCase() !== 'yes'
   ) {
-    console.log(chalk.grey('Deletion cancelled'));
+    console.log(chalk.grey('Deletion cancelled\n'));
     return;
   }
 
@@ -139,7 +139,9 @@ function deleteCourse(id) {
 
   saveCourseData(updatedCourses);
 
-  console.log(`\n${chalk.bgRed('DELETED:')} ${match.id} ${match.name.trim()}`);
+  console.log(
+    `\n${chalk.bgRed('DELETED:')} ${match.id} ${match.name.trim()}\n`
+  );
 }
 
 function joinCourse(courseID, traineeID) {
@@ -183,7 +185,7 @@ function joinCourse(courseID, traineeID) {
   saveCourseData(courses);
 
   console.log(
-    `\n${chalk.cyan(traineeMatch.firstName.trim())} ${chalk.cyan(traineeMatch.lastName.trim())} ${chalk.green('Joined')} ${chalk.cyan(courseMatch.name.trim())}`
+    `\n${chalk.cyan(traineeMatch.firstName.trim())} ${chalk.cyan(traineeMatch.lastName.trim())} ${chalk.green('Joined')} ${chalk.cyan(courseMatch.name.trim())}\n`
   );
 }
 
@@ -218,7 +220,7 @@ function leaveCourse(courseID, traineeID) {
   saveCourseData(courses);
 
   console.log(
-    `\n${chalk.cyan(traineeMatch.firstName.trim())} ${chalk.cyan(traineeMatch.lastName.trim())} ${chalk.yellow('Left')} ${chalk.cyan(courseMatch.name.trim())}`
+    `\n${chalk.cyan(traineeMatch.firstName.trim())} ${chalk.cyan(traineeMatch.lastName.trim())} ${chalk.yellow('Left')} ${chalk.cyan(courseMatch.name.trim())}\n`
   );
 }
 
@@ -251,6 +253,8 @@ function getCourse(id) {
     }
   }
 
+  console.log('\n');
+
   return courseMatch;
 }
 
@@ -278,7 +282,7 @@ function getAllCourses() {
     );
   });
 
-  console.log(`\nTotal: ${courses.length}`);
+  console.log(`\nTotal: ${courses.length}\n`);
 
   return sorted;
 }
