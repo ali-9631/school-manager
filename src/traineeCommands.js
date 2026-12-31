@@ -1,3 +1,5 @@
+import chalk from 'chalk';
+import promptSync from 'prompt-sync';
 import {
   saveTraineeData,
   loadTraineeData,
@@ -46,7 +48,7 @@ function addTrainee(firstName, lastName) {
   saveTraineeData(trainees);
 
   console.log(
-    `CREATED: ${newTrainee.id} ${newTrainee.firstName} ${newTrainee.lastName}`
+    `\n${chalk.green('CREATED:')} ${newTrainee.id} ${chalk.cyan(newTrainee.firstName)} ${chalk.cyan(newTrainee.lastName)}`
   );
 }
 
@@ -94,10 +96,12 @@ function updateTrainee(id, firstName, lastName) {
 
   saveTraineeData(updatedTrainees);
 
-  console.log(`UPDATED: ${id} ${firstName.trim()} ${lastName.trim()}`);
+  console.log(
+    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(firstName.trim())} ${chalk.cyan(lastName.trim())}`
+  );
 }
 
-export function deleteTrainee(id) {
+function deleteTrainee(id) {
   if (typeof id !== 'number') {
     throw new Error('Must provide a valid ID');
   }
@@ -108,6 +112,22 @@ export function deleteTrainee(id) {
 
   if (!match) {
     throw new Error(`Trainee with ID ${id} does not exist`);
+  }
+
+  const prompt = promptSync();
+
+  const answer = prompt(
+    chalk.red(
+      `Are you sure you want to delete ${match.firstName} ${match.lastName}? `
+    )
+  );
+
+  if (
+    answer.trim().toLowerCase() !== 'y' &&
+    answer.trim().toLowerCase() !== 'yes'
+  ) {
+    console.log(chalk.grey('Deletion cancelled'));
+    return;
   }
 
   const updatedTrainees = trainees.filter((trainee) => trainee.id !== id);
@@ -125,7 +145,7 @@ export function deleteTrainee(id) {
   saveCourseData(updatedCourses);
 
   console.log(
-    `DELETED: ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}`
+    `\n${chalk.bgRed('DELETED:')} ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}`
   );
 }
 
@@ -143,13 +163,17 @@ function fetchTrainee(id) {
     throw new Error(`Trainee with ID ${id} does not exist`);
   }
 
-  console.log(`${match.id} ${match.firstName} ${match.lastName}`);
+  console.log(
+    `\n${match.id} ${chalk.bold.cyan(match.firstName)} ${chalk.bold.cyan(match.lastName)}`
+  );
 
   const traineeCourses = courses.filter((course) =>
     course.participants.includes(id)
   );
 
-  const courseNames = traineeCourses.map((course) => course.name.trim());
+  const courseNames = traineeCourses.map((course) =>
+    chalk.cyan(course.name.trim())
+  );
 
   console.log(
     `Courses: ${courseNames.length ? courseNames.join(', ') : 'None'}`
@@ -172,11 +196,11 @@ function fetchAllTrainees() {
       a.firstName.localeCompare(b.firstName)
   );
 
-  console.log('ALL TRAINEES:');
+  console.log(chalk.bold('\n🎓 ALL TRAINEES:'));
 
   sorted.forEach((trainee) => {
     console.log(
-      `${trainee.id} ${trainee.firstName.trim()} ${trainee.lastName.trim()}`
+      `${trainee.id} ${chalk.cyan(trainee.firstName.trim())} ${chalk.cyan(trainee.lastName.trim())}`
     );
   });
 
@@ -200,11 +224,11 @@ function searchTrainees(query) {
       trainee.lastName.toLowerCase().includes(normalizedQuery)
   );
 
-  console.log('Results:');
+  console.log('\nResults:');
 
   results.forEach((trainee) => {
     console.log(
-      `${trainee.id} ${trainee.firstName.trim()} ${trainee.lastName.trim()}`
+      `${trainee.id} ${chalk.cyan(trainee.firstName.trim())} ${chalk.cyan(trainee.lastName.trim())}`
     );
   });
 

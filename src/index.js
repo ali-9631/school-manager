@@ -2,20 +2,23 @@ import { parseCommand } from './command-parser.js';
 import { handleCourseCommand } from './courseCommands.js';
 import { handleTraineeCommand } from './traineeCommands.js';
 import promptSync from 'prompt-sync';
+import chalk from 'chalk';
 
 const prompt = promptSync({ sigint: true });
 
 let running = true;
 
-console.log('Welcome to School Manager!');
-console.log('Enter QUIT or q or CTRL+C to exit');
+console.log(chalk.cyan.bold('\n🎓 Welcome to School Manager!'));
+console.log(chalk.gray('Enter QUIT or q or CTRL+C to exit\n'));
 
 while (running) {
-  const input = prompt('> ');
+  const input = prompt(chalk.cyan('> '));
 
   if (input === 'QUIT' || input === 'q') {
     running = false;
-    console.log('Goodbye!');
+    console.log(
+      `${chalk.bold.grey('\nThank you for reviewing my code. Goodbye!\n')}`
+    );
     continue;
   }
 
@@ -28,7 +31,9 @@ while (running) {
     !Array.isArray(parsedCommand.args)
   ) {
     console.error(
-      'ERROR: Invalid command. Expected: COURSE/TRAINEE <action> [details]'
+      chalk.red(
+        'ERROR: Invalid command. Expected: COURSE/TRAINEE <action> [details]'
+      )
     );
     continue;
   }
@@ -46,9 +51,9 @@ while (running) {
         break;
 
       default:
-        console.error(`ERROR: Unknown command: ${command}`);
+        console.error(chalk.red(`ERROR: Unknown command: ${command}`));
     }
   } catch (error) {
-    console.error(`ERROR: ${error.message}`);
+    console.error(chalk.red(`ERROR: ${error.message}`));
   }
 }
