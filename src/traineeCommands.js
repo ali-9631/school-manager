@@ -145,7 +145,7 @@ function deleteTrainee(id) {
   saveCourseData(updatedCourses);
 
   console.log(
-    `\n${chalk.bgRed('DELETED:')} ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}\n`
+    `\n${chalk.red('DELETED:')} ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}\n`
   );
 }
 
@@ -186,7 +186,7 @@ function fetchAllTrainees() {
   const trainees = loadTraineeData();
 
   if (trainees.length === 0) {
-    console.log('No trainees found');
+    console.log('No trainees found\n');
     return;
   }
 

@@ -139,9 +139,7 @@ function deleteCourse(id) {
 
   saveCourseData(updatedCourses);
 
-  console.log(
-    `\n${chalk.bgRed('DELETED:')} ${match.id} ${match.name.trim()}\n`
-  );
+  console.log(`\n${chalk.red('DELETED:')} ${match.id} ${match.name.trim()}\n`);
 }
 
 function joinCourse(courseID, traineeID) {
@@ -262,7 +260,7 @@ function getAllCourses() {
   const courses = loadCourseData();
 
   if (courses.length === 0) {
-    console.log('No courses found');
+    console.log('No courses found\n');
     return;
   }
 
