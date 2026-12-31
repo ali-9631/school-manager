@@ -196,7 +196,7 @@ function fetchAllTrainees() {
       a.firstName.localeCompare(b.firstName)
   );
 
-  console.log(chalk.bold('\n🎓 ALL TRAINEES:'));
+  console.log(chalk.bold('\n🎓 All Trainees:'));
 
   sorted.forEach((trainee) => {
     console.log(
