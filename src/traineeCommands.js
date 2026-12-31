@@ -48,7 +48,7 @@ function addTrainee(firstName, lastName) {
   saveTraineeData(trainees);
 
   console.log(
-    `\n${chalk.green('CREATED:')} ${newTrainee.id} ${chalk.cyan(newTrainee.firstName)} ${chalk.cyan(newTrainee.lastName)}`
+    `\n${chalk.green('CREATED:')} ${newTrainee.id} ${chalk.cyan(newTrainee.firstName)} ${chalk.cyan(newTrainee.lastName)}\n`
   );
 }
 
@@ -97,7 +97,7 @@ function updateTrainee(id, firstName, lastName) {
   saveTraineeData(updatedTrainees);
 
   console.log(
-    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(firstName.trim())} ${chalk.cyan(lastName.trim())}`
+    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(firstName.trim())} ${chalk.cyan(lastName.trim())}\n`
   );
 }
 
@@ -126,7 +126,7 @@ function deleteTrainee(id) {
     answer.trim().toLowerCase() !== 'y' &&
     answer.trim().toLowerCase() !== 'yes'
   ) {
-    console.log(chalk.grey('Deletion cancelled'));
+    console.log(chalk.grey('Deletion cancelled\n'));
     return;
   }
 
@@ -145,7 +145,7 @@ function deleteTrainee(id) {
   saveCourseData(updatedCourses);
 
   console.log(
-    `\n${chalk.bgRed('DELETED:')} ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}`
+    `\n${chalk.red('DELETED:')} ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}\n`
   );
 }
 
@@ -176,7 +176,7 @@ function fetchTrainee(id) {
   );
 
   console.log(
-    `Courses: ${courseNames.length ? courseNames.join(', ') : 'None'}`
+    `Courses: ${courseNames.length ? courseNames.join(', ') : 'None'}\n`
   );
 
   return match;
@@ -186,7 +186,7 @@ function fetchAllTrainees() {
   const trainees = loadTraineeData();
 
   if (trainees.length === 0) {
-    console.log('No trainees found');
+    console.log('No trainees found\n');
     return;
   }
 
@@ -196,7 +196,7 @@ function fetchAllTrainees() {
       a.firstName.localeCompare(b.firstName)
   );
 
-  console.log(chalk.bold('\n🎓 ALL TRAINEES:'));
+  console.log(chalk.bold('\n🎓 All Trainees:'));
 
   sorted.forEach((trainee) => {
     console.log(
@@ -204,7 +204,7 @@ function fetchAllTrainees() {
     );
   });
 
-  console.log(`\nTotal: ${trainees.length}`);
+  console.log(`\nTotal: ${trainees.length}\n`);
 
   return sorted;
 }
@@ -232,7 +232,7 @@ function searchTrainees(query) {
     );
   });
 
-  console.log(`\nTotal: ${results.length}`);
+  console.log(`\nTotal: ${results.length}\n`);
 
   return results;
 }

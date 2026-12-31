@@ -8,6 +8,7 @@ const prompt = promptSync({ sigint: true });
 
 let running = true;
 
+console.clear();
 console.log(chalk.cyan.bold('\n🎓 Welcome to School Manager!'));
 console.log(chalk.gray('Enter QUIT or q or CTRL+C to exit\n'));
 
@@ -22,6 +23,14 @@ while (running) {
     continue;
   }
 
+  if (
+    input.toLocaleLowerCase() === 'hello' ||
+    input.toLocaleLowerCase() === 'hello!'
+  ) {
+    console.log(`${chalk.bold.grey('\nHello! How can I help you?\n')}`);
+    continue;
+  }
+
   const parsedCommand = parseCommand(input);
 
   if (
@@ -32,7 +41,7 @@ while (running) {
   ) {
     console.error(
       chalk.red(
-        'ERROR: Invalid command. Expected: COURSE/TRAINEE <action> [details]'
+        'ERROR: Invalid command. Expected: COURSE/TRAINEE <action> [details]\n'
       )
     );
     continue;
@@ -51,9 +60,9 @@ while (running) {
         break;
 
       default:
-        console.error(chalk.red(`ERROR: Unknown command: ${command}`));
+        console.error(chalk.red(`ERROR: Unknown command: ${command}\n`));
     }
   } catch (error) {
-    console.error(chalk.red(`ERROR: ${error.message}`));
+    console.error(chalk.red(`ERROR: ${error.message}\n`));
   }
 }
