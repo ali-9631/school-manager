@@ -159,7 +159,7 @@ function fetchAllTrainees() {
   const trainees = loadTraineeData();
 
   if (trainees.length === 0) {
-    console.log('No trainees found\n');
+    console.log(chalk.bold.grey('\nNo trainees found\n'));
     return;
   }
 
