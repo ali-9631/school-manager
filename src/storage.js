@@ -22,22 +22,6 @@ function validateTraineeData(traineeData) {
   });
 }
 
-export function validateDate(date) {
-  if (typeof date !== 'string') {
-    return false;
-  }
-
-  const parsedDate = new Date(date);
-
-  return (
-    date.length === 10 &&
-    date[4] === '-' &&
-    date[7] === '-' &&
-    !isNaN(parsedDate.getTime()) &&
-    parsedDate.toISOString().slice(0, 10) === date
-  );
-}
-
 function validateCourseData(courseData) {
   if (!Array.isArray(courseData)) {
     return false;
@@ -59,6 +43,22 @@ function validateCourseData(courseData) {
       )
     );
   });
+}
+
+export function validateDate(date) {
+  if (typeof date !== 'string') {
+    return false;
+  }
+
+  const parsedDate = new Date(date);
+
+  return (
+    date.length === 10 &&
+    date[4] === '-' &&
+    date[7] === '-' &&
+    !isNaN(parsedDate.getTime()) &&
+    parsedDate.toISOString().slice(0, 10) === date
+  );
 }
 
 export function loadTraineeData() {
