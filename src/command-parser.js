@@ -1,8 +1,4 @@
 export function parseCommand(userInput) {
-  if (typeof userInput !== 'string' || !userInput.trim()) {
-    return null;
-  }
-
   const input = userInput.trim().split(/\s+/);
 
   const command = input[0];

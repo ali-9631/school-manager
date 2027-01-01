@@ -232,11 +232,8 @@ export function handleTraineeCommand(subcommand, ...args) {
       break;
 
     case 'DELETE':
-      if (args.length < 1) {
+      if (args.length !== 1) {
         throw new Error('Must provide ID');
-      }
-      if (args.length > 1) {
-        throw new Error('Must provide only ID');
       }
       if (typeof args[0] !== 'number') {
         throw new Error('ID must be a number');
@@ -245,11 +242,8 @@ export function handleTraineeCommand(subcommand, ...args) {
       break;
 
     case 'GET':
-      if (args.length < 1) {
+      if (args.length !== 1) {
         throw new Error('Must provide ID');
-      }
-      if (args.length > 1) {
-        throw new Error('Must provide only ID');
       }
       if (typeof args[0] !== 'number') {
         throw new Error('ID must be a number');
@@ -275,6 +269,6 @@ export function handleTraineeCommand(subcommand, ...args) {
       break;
 
     default:
-      throw new Error(`Unknown sub command: ${subcommand}`);
+      throw new Error(`Unknown TRAINEE sub command: ${subcommand}`);
   }
 }
