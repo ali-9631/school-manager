@@ -9,40 +9,44 @@ const prompt = promptSync({ sigint: true });
 let running = true;
 
 console.clear();
-console.log(chalk.cyan.bold('\n🎓 Welcome to School Manager!'));
+console.log(chalk.cyan.bold('\n🎓 WELCOME TO SCHOOL MANAGER!'));
 console.log(chalk.gray('Enter QUIT or q or CTRL+C to exit\n'));
 
 while (running) {
-  const input = prompt(chalk.cyan('> '));
+  const userInput = prompt(chalk.cyan('> '));
 
-  if (input === 'QUIT' || input === 'q') {
+  if (userInput === 'QUIT' || userInput === 'q') {
     running = false;
     console.log(
-      `${chalk.bold.grey('\nThank you for reviewing my code. Goodbye!\n')}`
+      `${chalk.bold.grey('\nThank you for using SCHOOL MANAGER. Goodbye!\n')}`
     );
     continue;
   }
 
-  if (
-    input.toLocaleLowerCase() === 'hello' ||
-    input.toLocaleLowerCase() === 'hello!'
-  ) {
+  if (userInput.toLocaleLowerCase().trim() === 'hello') {
     console.log(`${chalk.bold.grey('\nHello! How can I help you?\n')}`);
     continue;
   }
 
-  const parsedCommand = parseCommand(input);
+  const parsedCommand = parseCommand(userInput);
 
   if (
-    !parsedCommand ||
-    typeof parsedCommand.command !== 'string' ||
-    typeof parsedCommand.subcommand !== 'string' ||
-    !Array.isArray(parsedCommand.args)
+    parsedCommand.command !== 'TRAINEE' &&
+    parsedCommand.command !== 'COURSE'
   ) {
     console.error(
-      chalk.red(
-        'ERROR: Invalid command. Expected: COURSE/TRAINEE <SUBCOMMAND> [arguments]\n'
-      )
+      chalk.red('ERROR: Missing command') +
+        chalk.grey('\nPlease specify: COURSE or TRAINEE\n')
+    );
+    continue;
+  }
+
+  if (parsedCommand.subcommand === undefined) {
+    console.error(
+      chalk.red('ERROR: Missing subcommand') +
+        chalk.grey(
+          '\nPlease specify: ADD, UPDATE, DELETE, SEARCH, JOIN, LEAVE, GET or GETALL\n'
+        )
     );
     continue;
   }
@@ -58,9 +62,6 @@ while (running) {
       case 'TRAINEE':
         handleTraineeCommand(subcommand, ...args);
         break;
-
-      default:
-        console.error(chalk.red(`ERROR: Unknown command: ${command}\n`));
     }
   } catch (error) {
     console.error(chalk.red(`ERROR: ${error.message}\n`));
