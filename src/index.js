@@ -1,8 +1,8 @@
+import chalk from 'chalk';
+import promptSync from 'prompt-sync';
 import { parseCommand } from './command-parser.js';
 import { handleCourseCommand } from './courseCommands.js';
 import { handleTraineeCommand } from './traineeCommands.js';
-import promptSync from 'prompt-sync';
-import chalk from 'chalk';
 
 const prompt = promptSync({ sigint: true });
 
@@ -41,7 +41,7 @@ while (running) {
   ) {
     console.error(
       chalk.red(
-        'ERROR: Invalid command. Expected: COURSE/TRAINEE <action> [details]\n'
+        'ERROR: Invalid command. Expected: COURSE/TRAINEE <SUBCOMMAND> [arguments]\n'
       )
     );
     continue;

@@ -1,22 +1,13 @@
-import chalk from 'chalk';
-import promptSync from 'prompt-sync';
 import {
   saveTraineeData,
   loadTraineeData,
   loadCourseData,
   saveCourseData,
 } from './storage.js';
+import chalk from 'chalk';
+import promptSync from 'prompt-sync';
 
 function addTrainee(firstName, lastName) {
-  if (
-    typeof firstName !== 'string' ||
-    !firstName.trim() ||
-    typeof lastName !== 'string' ||
-    !lastName.trim()
-  ) {
-    throw new Error('Must provide valid first and last name');
-  }
-
   const trainees = loadTraineeData();
 
   const match = trainees.some(
@@ -53,16 +44,6 @@ function addTrainee(firstName, lastName) {
 }
 
 function updateTrainee(id, firstName, lastName) {
-  if (
-    typeof id !== 'number' ||
-    typeof firstName !== 'string' ||
-    !firstName.trim() ||
-    typeof lastName !== 'string' ||
-    !lastName.trim()
-  ) {
-    throw new Error('Must provide valid ID, first and last name');
-  }
-
   const trainees = loadTraineeData();
 
   const match = trainees.find((trainee) => trainee.id === id);
@@ -102,10 +83,6 @@ function updateTrainee(id, firstName, lastName) {
 }
 
 function deleteTrainee(id) {
-  if (typeof id !== 'number') {
-    throw new Error('Must provide a valid ID');
-  }
-
   const trainees = loadTraineeData();
 
   const match = trainees.find((trainee) => trainee.id === id);
@@ -150,10 +127,6 @@ function deleteTrainee(id) {
 }
 
 function fetchTrainee(id) {
-  if (typeof id !== 'number') {
-    throw new Error('Must provide a valid ID');
-  }
-
   const trainees = loadTraineeData();
   const courses = loadCourseData();
 
@@ -210,18 +183,14 @@ function fetchAllTrainees() {
 }
 
 function searchTrainees(query) {
-  if (typeof query !== 'string' || !query.trim()) {
-    throw new Error('Must provide a query');
-  }
-
   const trainees = loadTraineeData();
 
   const normalizedQuery = query.trim().toLowerCase();
 
   const results = trainees.filter(
     (trainee) =>
-      trainee.firstName.toLowerCase().includes(normalizedQuery) ||
-      trainee.lastName.toLowerCase().includes(normalizedQuery)
+      trainee.firstName.toLowerCase().trim().includes(normalizedQuery) ||
+      trainee.lastName.toLowerCase().trim().includes(normalizedQuery)
   );
 
   console.log('\nResults:');
@@ -241,47 +210,71 @@ export function handleTraineeCommand(subcommand, ...args) {
   switch (subcommand) {
     case 'ADD':
       if (args.length !== 2) {
-        throw new Error('Expected: TRAINEE ADD <firstName> <lastName>');
+        throw new Error('Must provide first and last name');
+      }
+      if (typeof args[0] !== 'string' || typeof args[1] !== 'string') {
+        throw new Error('First and last name must be strings');
       }
       addTrainee(args[0], args[1]);
       break;
 
     case 'UPDATE':
       if (args.length !== 3) {
-        throw new Error('Expected: TRAINEE UPDATE <id> <firstName> <lastName>');
+        throw new Error('Must provide ID, first name and last name');
+      }
+      if (typeof args[0] !== 'number') {
+        throw new Error('ID must be a number');
+      }
+      if (typeof args[1] !== 'string' || typeof args[2] !== 'string') {
+        throw new Error('First and last name must be strings');
       }
       updateTrainee(args[0], args[1], args[2]);
       break;
 
     case 'DELETE':
-      if (args.length !== 1) {
-        throw new Error('Expected: TRAINEE DELETE <id>');
+      if (args.length < 1) {
+        throw new Error('Must provide ID');
+      }
+      if (args.length > 1) {
+        throw new Error('Must provide only ID');
+      }
+      if (typeof args[0] !== 'number') {
+        throw new Error('ID must be a number');
       }
       deleteTrainee(args[0]);
       break;
 
     case 'GET':
-      if (args.length !== 1) {
-        throw new Error('Expected: TRAINEE GET <id>');
+      if (args.length < 1) {
+        throw new Error('Must provide ID');
+      }
+      if (args.length > 1) {
+        throw new Error('Must provide only ID');
+      }
+      if (typeof args[0] !== 'number') {
+        throw new Error('ID must be a number');
       }
       fetchTrainee(args[0]);
       break;
 
     case 'GETALL':
       if (args.length !== 0) {
-        throw new Error('TRAINEE GETALL takes no arguments');
+        throw new Error('GETALL takes no arguments');
       }
       fetchAllTrainees();
       break;
 
     case 'SEARCH':
       if (args.length !== 1) {
-        throw new Error('Expected: TRAINEE SEARCH <query>');
+        throw new Error('Must provide a query');
+      }
+      if (typeof args[0] !== 'string') {
+        throw new Error('Query must be a string');
       }
       searchTrainees(args[0]);
       break;
 
     default:
-      throw new Error(`Unknown trainee command: ${subcommand}`);
+      throw new Error(`Unknown sub command: ${subcommand}`);
   }
 }

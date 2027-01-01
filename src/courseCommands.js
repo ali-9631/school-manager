@@ -8,19 +8,6 @@ import chalk from 'chalk';
 import promptSync from 'prompt-sync';
 
 function addCourse(name, startDate) {
-  if (
-    typeof name !== 'string' ||
-    !name.trim() ||
-    typeof startDate !== 'string' ||
-    !startDate.trim()
-  ) {
-    throw new Error('Must provide course name and start date');
-  }
-
-  if (!validateDate(startDate.trim())) {
-    throw new Error('Invalid start date. Must be in yyyy-MM-dd format');
-  }
-
   const courses = loadCourseData();
 
   const match = courses.some(
@@ -56,20 +43,6 @@ function addCourse(name, startDate) {
 }
 
 function updateCourse(id, name, startDate) {
-  if (
-    typeof id !== 'number' ||
-    typeof name !== 'string' ||
-    !name.trim() ||
-    typeof startDate !== 'string' ||
-    !startDate.trim()
-  ) {
-    throw new Error('Must provide ID, name and start date.');
-  }
-
-  if (!validateDate(startDate.trim())) {
-    throw new Error('Invalid start date. Must be in yyyy-MM-dd format');
-  }
-
   const courses = loadCourseData();
 
   const match = courses.find((course) => course.id === id);
@@ -81,7 +54,7 @@ function updateCourse(id, name, startDate) {
   const duplicate = courses.some(
     (course) =>
       course.id !== id &&
-      course.name.trim().toLowerCase() === name.trim().toLowerCase() &&
+      course.name.trim() === name.trim() &&
       course.startDate.trim() === startDate.trim()
   );
 
@@ -109,10 +82,6 @@ function updateCourse(id, name, startDate) {
 }
 
 function deleteCourse(id) {
-  if (typeof id !== 'number') {
-    throw new Error('Must provide a valid ID');
-  }
-
   const courses = loadCourseData();
 
   const match = courses.find((course) => course.id === id);
@@ -124,7 +93,9 @@ function deleteCourse(id) {
   const prompt = promptSync();
 
   const answer = prompt(
-    chalk.red(`Are you sure you want to delete ${match.name}? `)
+    chalk.red(
+      `Are you sure you want to delete ${match.id} ${match.name.trim()}? `
+    )
   );
 
   if (
@@ -143,10 +114,6 @@ function deleteCourse(id) {
 }
 
 function joinCourse(courseID, traineeID) {
-  if (typeof courseID !== 'number' || typeof traineeID !== 'number') {
-    throw new Error('Must provide course ID and trainee ID');
-  }
-
   const courses = loadCourseData();
   const trainees = loadTraineeData();
 
@@ -188,10 +155,6 @@ function joinCourse(courseID, traineeID) {
 }
 
 function leaveCourse(courseID, traineeID) {
-  if (typeof courseID !== 'number' || typeof traineeID !== 'number') {
-    throw new Error('Must provide course ID and trainee ID');
-  }
-
   const courses = loadCourseData();
   const trainees = loadTraineeData();
 
@@ -223,10 +186,6 @@ function leaveCourse(courseID, traineeID) {
 }
 
 function getCourse(id) {
-  if (typeof id !== 'number') {
-    throw new Error('Must provide a valid ID');
-  }
-
   const courses = loadCourseData();
   const trainees = loadTraineeData();
 
@@ -260,7 +219,7 @@ function getAllCourses() {
   const courses = loadCourseData();
 
   if (courses.length === 0) {
-    console.log('No courses found\n');
+    console.log(chalk.bold.grey('\nNo courses found\n'));
     return;
   }
 
@@ -289,54 +248,87 @@ export function handleCourseCommand(subcommand, ...args) {
   switch (subcommand) {
     case 'ADD':
       if (args.length !== 2) {
-        throw new Error('Expected: COURSE ADD <name> <startDate>');
+        throw new Error('Must provide course name and start date');
+      }
+      if (typeof args[0] !== 'string' || typeof args[1] !== 'string') {
+        throw new Error('Course name and start date must be strings');
+      }
+      if (!validateDate(args[1].trim())) {
+        throw new Error('Invalid start date. Must be in yyyy-MM-dd format');
       }
       addCourse(args[0], args[1]);
       break;
 
     case 'UPDATE':
       if (args.length !== 3) {
-        throw new Error('Expected: COURSE UPDATE <id> <name> <startDate>');
+        throw new Error('Must provide ID, name and start date');
+      }
+      if (typeof args[0] !== 'number') {
+        throw new Error('ID must be a number');
+      }
+      if (typeof args[1] !== 'string' || typeof args[2] !== 'string') {
+        throw new Error('Course name and start date must be strings');
+      }
+      if (!validateDate(args[2].trim())) {
+        throw new Error('Invalid start date. Must be in yyyy-MM-dd format');
       }
       updateCourse(args[0], args[1], args[2]);
       break;
 
     case 'DELETE':
-      if (args.length !== 1) {
-        throw new Error('Expected: COURSE DELETE <id>');
+      if (args.length < 1) {
+        throw new Error('Must provide ID');
+      }
+      if (args.length > 1) {
+        throw new Error('Must provide only ID');
+      }
+      if (typeof args[0] !== 'number') {
+        throw new Error('ID must be a number');
       }
       deleteCourse(args[0]);
       break;
 
     case 'JOIN':
       if (args.length !== 2) {
-        throw new Error('Expected: COURSE JOIN <courseID> <traineeID>');
+        throw new Error('Must provide course ID and trainee ID');
+      }
+      if (typeof args[0] !== 'number' || typeof args[1] !== 'number') {
+        throw new Error('Course and trainee ID must be numbers');
       }
       joinCourse(args[0], args[1]);
       break;
 
     case 'LEAVE':
       if (args.length !== 2) {
-        throw new Error('Expected: COURSE LEAVE <courseID> <traineeID>');
+        throw new Error('Must provide course ID and trainee ID');
+      }
+      if (typeof args[0] !== 'number' || typeof args[1] !== 'number') {
+        throw new Error('Course and trainee ID must be numbers');
       }
       leaveCourse(args[0], args[1]);
       break;
 
     case 'GET':
-      if (args.length !== 1) {
-        throw new Error('Expected: COURSE GET <id>');
+      if (args.length < 1) {
+        throw new Error('Must provide ID');
+      }
+      if (args.length > 1) {
+        throw new Error('Must provide only ID');
+      }
+      if (typeof args[0] !== 'number') {
+        throw new Error('ID must be a number');
       }
       getCourse(args[0]);
       break;
 
     case 'GETALL':
       if (args.length !== 0) {
-        throw new Error('COURSE GETALL takes no arguments');
+        throw new Error('GETALL takes no arguments');
       }
       getAllCourses();
       break;
 
     default:
-      throw new Error(`Unknown course command: ${subcommand}`);
+      throw new Error(`Unknown sub command: ${subcommand}`);
   }
 }
