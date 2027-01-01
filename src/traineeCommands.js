@@ -13,9 +13,8 @@ function addTrainee(firstName, lastName) {
   const match = trainees.some(
     (existingTrainee) =>
       existingTrainee.firstName.trim().toLowerCase() ===
-        firstName.trim().toLowerCase() &&
-      existingTrainee.lastName.trim().toLowerCase() ===
-        lastName.trim().toLowerCase()
+        firstName.toLowerCase() &&
+      existingTrainee.lastName.trim().toLowerCase() === lastName.toLowerCase()
   );
 
   if (match) {
@@ -30,8 +29,8 @@ function addTrainee(firstName, lastName) {
 
   const newTrainee = {
     id: id,
-    firstName: firstName.trim(),
-    lastName: lastName.trim(),
+    firstName: firstName,
+    lastName: lastName,
   };
 
   trainees.push(newTrainee);
@@ -55,9 +54,8 @@ function updateTrainee(id, firstName, lastName) {
   const duplicate = trainees.some(
     (trainee) =>
       trainee.id !== id &&
-      trainee.firstName.trim().toLowerCase() ===
-        firstName.trim().toLowerCase() &&
-      trainee.lastName.trim().toLowerCase() === lastName.trim().toLowerCase()
+      trainee.firstName.trim().toLowerCase() === firstName.toLowerCase() &&
+      trainee.lastName.trim().toLowerCase() === lastName.toLowerCase()
   );
 
   if (duplicate) {
@@ -68,8 +66,8 @@ function updateTrainee(id, firstName, lastName) {
     if (trainee.id === id) {
       return {
         ...trainee,
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
+        firstName: firstName,
+        lastName: lastName,
       };
     }
     return trainee;
@@ -78,7 +76,7 @@ function updateTrainee(id, firstName, lastName) {
   saveTraineeData(updatedTrainees);
 
   console.log(
-    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(firstName.trim())} ${chalk.cyan(lastName.trim())}\n`
+    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(firstName)} ${chalk.cyan(lastName)}\n`
   );
 }
 
@@ -95,7 +93,7 @@ function deleteTrainee(id) {
 
   const answer = prompt(
     chalk.red(
-      `Are you sure you want to delete ${match.firstName} ${match.lastName}? `
+      `Are you sure you want to delete ${match.id} ${match.firstName.trim()} ${match.lastName.trim()}? `
     )
   );
 
@@ -137,19 +135,15 @@ function fetchTrainee(id) {
   }
 
   console.log(
-    `\n${match.id} ${chalk.bold.cyan(match.firstName)} ${chalk.bold.cyan(match.lastName)}`
+    `\n${match.id} ${chalk.bold.cyan(match.firstName.trim())} ${chalk.bold.cyan(match.lastName.trim())}`
   );
 
-  const traineeCourses = courses.filter((course) =>
-    course.participants.includes(id)
-  );
-
-  const courseNames = traineeCourses.map((course) =>
-    chalk.cyan(course.name.trim())
-  );
+  const traineeCourses = courses
+    .filter((course) => course.participants.includes(id))
+    .map((course) => chalk.cyan(course.name.trim()));
 
   console.log(
-    `Courses: ${courseNames.length ? courseNames.join(', ') : 'None'}\n`
+    `Courses: ${traineeCourses.length ? traineeCourses.join(', ') : 'None'}\n`
   );
 
   return match;
@@ -165,8 +159,8 @@ function fetchAllTrainees() {
 
   const sorted = [...trainees].sort(
     (a, b) =>
-      a.lastName.localeCompare(b.lastName) ||
-      a.firstName.localeCompare(b.firstName)
+      a.lastName.trim().localeCompare(b.lastName.trim()) ||
+      a.firstName.trim().localeCompare(b.firstName.trim())
   );
 
   console.log(chalk.bold('\n🎓 All Trainees:'));
@@ -185,12 +179,10 @@ function fetchAllTrainees() {
 function searchTrainees(query) {
   const trainees = loadTraineeData();
 
-  const normalizedQuery = query.trim().toLowerCase();
-
   const results = trainees.filter(
     (trainee) =>
-      trainee.firstName.toLowerCase().trim().includes(normalizedQuery) ||
-      trainee.lastName.toLowerCase().trim().includes(normalizedQuery)
+      trainee.firstName.toLowerCase().trim().includes(query.toLowerCase()) ||
+      trainee.lastName.toLowerCase().trim().includes(query.toLowerCase())
   );
 
   console.log('\nResults:');

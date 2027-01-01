@@ -12,8 +12,8 @@ function addCourse(name, startDate) {
 
   const match = courses.some(
     (existingCourse) =>
-      existingCourse.name.trim().toLowerCase() === name.trim().toLowerCase() &&
-      existingCourse.startDate.trim() === startDate.trim()
+      existingCourse.name.trim().toLowerCase() === name.toLowerCase() &&
+      existingCourse.startDate.trim() === startDate
   );
 
   if (match) {
@@ -28,8 +28,8 @@ function addCourse(name, startDate) {
 
   const newCourse = {
     id: id,
-    name: name.trim(),
-    startDate: startDate.trim(),
+    name: name,
+    startDate: startDate,
     participants: [],
   };
 
@@ -54,8 +54,8 @@ function updateCourse(id, name, startDate) {
   const duplicate = courses.some(
     (course) =>
       course.id !== id &&
-      course.name.trim() === name.trim() &&
-      course.startDate.trim() === startDate.trim()
+      course.name.trim().toLowerCase() === name.toLowerCase() &&
+      course.startDate.trim() === startDate
   );
 
   if (duplicate) {
@@ -66,8 +66,8 @@ function updateCourse(id, name, startDate) {
     if (course.id === id) {
       return {
         ...course,
-        name: name.trim(),
-        startDate: startDate.trim(),
+        name: name,
+        startDate: startDate,
       };
     }
 
@@ -77,7 +77,7 @@ function updateCourse(id, name, startDate) {
   saveCourseData(updatedCourses);
 
   console.log(
-    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(name.trim())} ${startDate.trim()}\n`
+    `\n${chalk.blue('UPDATED:')} ${id} ${chalk.cyan(name)} ${startDate}\n`
   );
 }
 
@@ -224,7 +224,7 @@ function getAllCourses() {
   }
 
   const sorted = [...courses].sort((a, b) =>
-    a.startDate.localeCompare(b.startDate)
+    a.startDate.trim().localeCompare(b.startDate.trim())
   );
 
   console.log(chalk.bold('\n💻 Courses:'));
